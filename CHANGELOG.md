@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.1 (2026-12-18)
+
+- Achieved 100/100 Ghost v6 `gscan` compliance (0 errors, 0 warnings, 0 recommendations).
+- Replaced deprecated `{{twitter_url}}` / `{{facebook_url}}` with `{{social_url}}`.
+- Added native support for Ghost Admin custom fonts (`--gh-font-heading` and `--gh-font-body`).
+- Updated `{{#get}}` limits on directory pages to Ghost v6 supported `limit="100"`.
+
 ## v1.0.0 (2026-12-18)
 
 - Initial open-source release for Ghost 5.x and 6.x.

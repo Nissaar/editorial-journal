@@ -1,7 +1,7 @@
 {
   "name": "editorial-journal",
   "description": "Modern Swiss-editorial Ghost theme with a Black, Forest Emerald & Crimson palette, magazine bento homepage, self-hosted Plus Jakarta Sans & Fraunces typography, and floating table of contents.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "engines": {
     "ghost": ">=5.0.0"
   },
