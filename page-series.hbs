@@ -1,0 +1,41 @@
+{{!< default}}
+
+<section class="page-heading-band">
+    <div class="container">
+        <p class="section-overline">Multi-Part Collections</p>
+        <h1 class="page-heading-title">Featured <em>Series</em></h1>
+        <p class="page-heading-desc">Explore in-depth articles organized across our primary subject collections.</p>
+    </div>
+</section>
+
+<section class="stories-section">
+    <div class="container">
+        {{#get "tags" limit="6" include="count.posts" order="count.posts desc" filter="visibility:public"}}
+        {{#if tags}}
+        <div class="series-showcase">
+            {{#foreach tags}}
+            {{#if count.posts}}
+            <div class="series-row">
+                <div class="series-row-header">
+                    <div>
+                        <span class="section-overline">Collection 0{{@number}}</span>
+                        <h2>{{name}}</h2>
+                        {{#if description}}
+                        <p>{{description}}</p>
+                        {{/if}}
+                    </div>
+                    <a class="btn btn-secondary" href="{{url}}">All {{count.posts}} stories →</a>
+                </div>
+                {{#get "posts" filter="tag:{{slug}}" limit="3" include="tags"}}
+                <div class="stories-grid">
+                    {{#foreach posts}}{{> "story-card"}}{{/foreach}}
+                </div>
+                {{/get}}
+            </div>
+            {{/if}}
+            {{/foreach}}
+        </div>
+        {{/if}}
+        {{/get}}
+    </div>
+</section>

@@ -1,0 +1,186 @@
+{{!< default}}
+
+{{#is "paged"}}
+<section class="page-heading-band">
+    <div class="container">
+        <p class="section-overline">Journal Archive</p>
+        <h1 class="page-heading-title">Latest Articles <span class="heading-page-num">· Page {{pagination.page}} of {{pagination.pages}}</span></h1>
+    </div>
+</section>
+
+<section class="stories-section">
+    <div class="container">
+        <div class="stories-grid" id="stories-grid">
+            {{#foreach posts}}
+                {{> "story-card"}}
+            {{/foreach}}
+        </div>
+        {{pagination}}
+    </div>
+</section>
+
+{{else}}
+
+<section class="editorial-hero">
+    <div class="container">
+        <div class="bento-grid">
+            <div class="bento-lead-col">
+                {{#foreach posts limit="1"}}
+                <article class="lead-story {{post_class}}">
+                    <a class="lead-story-visual" href="{{url}}">
+                        {{#if feature_image}}
+                        <img
+                            class="lead-story-image"
+                            src="{{img_url feature_image size="l"}}"
+                            alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+                            fetchpriority="high"
+                        />
+                        {{else}}
+                        <div class="story-card-fallback">
+                            <span>Featured Essay</span>
+                        </div>
+                        {{/if}}
+                    </a>
+
+                    <div class="lead-story-body">
+                        <div class="story-kicker-row">
+                            <span class="lead-pill">Featured</span>
+                            {{#if primary_tag}}
+                            <a class="story-kicker" href="{{primary_tag.url}}">{{primary_tag.name}}</a>
+                            {{/if}}
+                            {{#if reading_time}}
+                            <span class="story-meta-sep" aria-hidden="true">·</span>
+                            <span class="story-read-time">{{reading_time}}</span>
+                            {{/if}}
+                        </div>
+
+                        <h1 class="lead-story-headline">
+                            <a href="{{url}}">{{title}}</a>
+                        </h1>
+
+                        {{#if custom_excerpt}}
+                        <p class="lead-story-deck">{{custom_excerpt}}</p>
+                        {{else}}
+                        <p class="lead-story-deck">{{excerpt words="40"}}</p>
+                        {{/if}}
+
+                        <div class="lead-story-footer">
+                            <div class="lead-author-line">
+                                {{#primary_author}}
+                                <span class="lead-author-name">By <strong>{{name}}</strong></span>
+                                {{/primary_author}}
+                                <span class="story-meta-sep" aria-hidden="true">·</span>
+                                <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMMM D, YYYY"}}</time>
+                            </div>
+                            <a class="lead-read-cta" href="{{url}}">Read story →</a>
+                        </div>
+                    </div>
+                </article>
+                {{/foreach}}
+            </div>
+
+            <aside class="bento-side-col" aria-label="Recent highlights">
+                <div class="bento-side-header">
+                    <h2 class="bento-side-title"><em>Latest</em> Dispatches</h2>
+                    {{#get "posts" limit="1" fields="id"}}
+                    <span class="bento-total-badge">{{pagination.total}} essays</span>
+                    {{/get}}
+                </div>
+
+                <div class="dispatch-list">
+                    {{#foreach posts from="2" to="4"}}
+                    <article class="dispatch-item">
+                        <span class="dispatch-num" aria-hidden="true">0{{@number}}</span>
+                        <div class="dispatch-content">
+                            <div class="story-kicker-row">
+                                {{#if primary_tag}}
+                                <a class="story-kicker" href="{{primary_tag.url}}">{{primary_tag.name}}</a>
+                                {{/if}}
+                                {{#if reading_time}}
+                                <span class="story-meta-sep" aria-hidden="true">·</span>
+                                <span class="story-read-time">{{reading_time}}</span>
+                                {{/if}}
+                            </div>
+                            <h3 class="dispatch-headline">
+                                <a href="{{url}}">{{title}}</a>
+                            </h3>
+                            <time class="dispatch-date" datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMMM D, YYYY"}}</time>
+                        </div>
+                        {{#if feature_image}}
+                        <a class="dispatch-thumb" href="{{url}}" tabindex="-1" aria-hidden="true">
+                            <img src="{{img_url feature_image size="s"}}" alt="" loading="lazy" />
+                        </a>
+                        {{/if}}
+                    </article>
+                    {{/foreach}}
+                </div>
+
+                <a class="bento-archive-link" href="{{@site.url}}/archive/">
+                    <span>Browse the full chronological index</span>
+                    <span>→</span>
+                </a>
+            </aside>
+        </div>
+    </div>
+</section>
+
+{{#if @custom.show_collections_band}}
+<section class="collections-band">
+    <div class="container">
+        <div class="band-header">
+            <div>
+                <p class="section-overline">Curated Collections</p>
+                <h2 class="section-heading">Explore by <em>Subject</em></h2>
+            </div>
+        </div>
+
+        {{#get "tags" limit="4" include="count.posts" order="count.posts desc" filter="visibility:public"}}
+        {{#if tags}}
+        <div class="collections-grid">
+            {{#foreach tags}}
+            {{#if count.posts}}
+            <a class="collection-card" href="{{url}}">
+                <div class="collection-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </div>
+                <div class="collection-body">
+                    <div class="collection-title-row">
+                        <h3>{{name}}</h3>
+                        <span class="collection-count">{{count.posts}}</span>
+                    </div>
+                    {{#if description}}
+                    <p>{{description}}</p>
+                    {{else}}
+                    <p>Browse all {{count.posts}} articles in {{name}}.</p>
+                    {{/if}}
+                </div>
+            </a>
+            {{/if}}
+            {{/foreach}}
+        </div>
+        {{/if}}
+        {{/get}}
+    </div>
+</section>
+{{/if}}
+
+<section class="stories-section">
+    <div class="container">
+        <div class="band-header">
+            <div>
+                <p class="section-overline">Recent Writing</p>
+                <h2 class="section-heading">More from the <em>Journal</em></h2>
+            </div>
+            <a class="band-more-link" href="{{@site.url}}/archive/">All articles →</a>
+        </div>
+
+        <div class="stories-grid" id="stories-grid">
+            {{#foreach posts from="5"}}
+                {{> "story-card"}}
+            {{/foreach}}
+        </div>
+
+        {{pagination}}
+    </div>
+</section>
+{{/is}}

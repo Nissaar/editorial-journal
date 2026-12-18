@@ -1,0 +1,29 @@
+{{!< default}}
+
+{{#tag}}
+<section class="page-heading-band">
+    <div class="container">
+        <div class="heading-band-flex">
+            <div>
+                <p class="section-overline">Topic Collection</p>
+                <h1 class="page-heading-title">{{name}}</h1>
+                {{#if description}}
+                <p class="page-heading-desc">{{description}}</p>
+                {{/if}}
+            </div>
+            <span class="count-pill">{{plural ../pagination.total empty="0 stories" singular="% story" plural="% stories"}}</span>
+        </div>
+    </div>
+</section>
+{{/tag}}
+
+<section class="stories-section">
+    <div class="container">
+        <div class="stories-grid" id="stories-grid">
+            {{#foreach posts}}
+                {{> "story-card"}}
+            {{/foreach}}
+        </div>
+        {{pagination}}
+    </div>
+</section>

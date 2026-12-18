@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}" data-appearance="light" data-default-appearance="{{@custom.default_appearance}}">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#080909" media="(prefers-color-scheme: dark)" />
+
+    <title>{{meta_title}}</title>
+
+    {{^if @site.icon}}
+    <link rel="icon" href="{{asset "images/favicon.svg"}}" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="{{asset "images/apple-touch-icon.png"}}" />
+    {{/if}}
+
+    <link rel="preload" href="{{asset "fonts/plus-jakarta-sans-latin-700-normal.woff2"}}" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="{{asset "fonts/inter-latin-wght-normal.woff2"}}" as="font" type="font/woff2" crossorigin />
+
+    <style>
+        @font-face {
+            font-family: 'Plus Jakarta Sans';
+            font-style: normal;
+            font-display: swap;
+            font-weight: 500;
+            src: url('{{asset "fonts/plus-jakarta-sans-latin-500-normal.woff2"}}') format('woff2');
+        }
+        @font-face {
+            font-family: 'Plus Jakarta Sans';
+            font-style: normal;
+            font-display: swap;
+            font-weight: 600;
+            src: url('{{asset "fonts/plus-jakarta-sans-latin-600-normal.woff2"}}') format('woff2');
+        }
+        @font-face {
+            font-family: 'Plus Jakarta Sans';
+            font-style: normal;
+            font-display: swap;
+            font-weight: 700;
+            src: url('{{asset "fonts/plus-jakarta-sans-latin-700-normal.woff2"}}') format('woff2');
+        }
+        @font-face {
+            font-family: 'Plus Jakarta Sans';
+            font-style: normal;
+            font-display: swap;
+            font-weight: 800;
+            src: url('{{asset "fonts/plus-jakarta-sans-latin-800-normal.woff2"}}') format('woff2');
+        }
+        @font-face {
+            font-family: 'Fraunces';
+            font-style: italic;
+            font-display: swap;
+            font-weight: 400;
+            src: url('{{asset "fonts/fraunces-latin-400-italic.woff2"}}') format('woff2');
+        }
+        @font-face {
+            font-family: 'Fraunces';
+            font-style: normal;
+            font-display: swap;
+            font-weight: 600;
+            src: url('{{asset "fonts/fraunces-latin-600-normal.woff2"}}') format('woff2');
+        }
+        @font-face {
+            font-family: 'Inter Variable';
+            font-style: normal;
+            font-display: swap;
+            font-weight: 100 900;
+            src: url('{{asset "fonts/inter-latin-wght-normal.woff2"}}') format('woff2-variations');
+        }
+        @font-face {
+            font-family: 'Inter Variable';
+            font-style: italic;
+            font-display: swap;
+            font-weight: 100 900;
+            src: url('{{asset "fonts/inter-latin-wght-italic.woff2"}}') format('woff2-variations');
+        }
+        @font-face {
+            font-family: 'JetBrains Mono Variable';
+            font-style: normal;
+            font-display: swap;
+            font-weight: 100 800;
+            src: url('{{asset "fonts/jetbrains-mono-latin-wght-normal.woff2"}}') format('woff2-variations');
+        }
+    </style>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var saved = null;
+            try { saved = localStorage.getItem('journal-theme'); } catch (e) {}
+            var def = root.getAttribute('data-default-appearance') || 'Editorial Light';
+            var mode = saved;
+            if (mode !== 'light' && mode !== 'dark') {
+                if (def === 'Obsidian Dark' || def === 'Midnight Slate') {
+                    mode = 'dark';
+                } else if (def === 'System') {
+                    mode = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+                } else {
+                    mode = 'light';
+                }
+            }
+            root.setAttribute('data-appearance', mode);
+            root.classList.add('js');
+        })();
+    </script>
+
+    <link rel="stylesheet" type="text/css" href="{{asset "css/screen.css"}}" />
+
+    {{ghost_head}}
+</head>
+<body class="{{body_class}}">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    {{#is "post"}}
+    <div class="progress-rail" aria-hidden="true">
+        <div class="progress-fill" id="reading-progress"></div>
+    </div>
+    {{/is}}
+
+    <div class="page-shell">
+        {{> "header"}}
+
+        <main id="main" class="page-main">
+            {{{body}}}
+        </main>
+
+        {{> "footer"}}
+    </div>
+
+    <div class="lightbox" id="figure-lightbox" role="dialog" aria-modal="true" aria-label="Expanded figure view" hidden>
+        <div class="lightbox-scrim" data-lightbox-close></div>
+        <div class="lightbox-dialog">
+            <div class="lightbox-header">
+                <span class="lightbox-title" id="lightbox-caption"></span>
+                <button type="button" class="lightbox-close-btn" data-lightbox-close aria-label="Close">
+                    <span>Close</span>
+                    <kbd>Esc</kbd>
+                </button>
+            </div>
+            <div class="lightbox-body">
+                <img id="lightbox-img" src="" alt="" />
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="journal-toast" role="status" aria-live="polite"></div>
+
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script defer src="{{asset "js/main.js"}}"></script>
+
+    {{ghost_foot}}
+</body>
+</html>

@@ -1,0 +1,98 @@
+<header class="masthead">
+    <div class="masthead-bar">
+        <div class="container masthead-inner">
+            <a class="masthead-brand" href="{{@site.url}}" aria-label="{{@site.title}} — Home">
+                {{#if @site.logo}}
+                <img class="masthead-logo" src="{{@site.logo}}" alt="{{@site.title}}" />
+                {{else}}
+                    {{#if @site.icon}}
+                    <img class="masthead-emblem" src="{{img_url @site.icon size="xs"}}" width="34" height="34" alt="" aria-hidden="true" />
+                    {{else}}
+                    <img class="masthead-emblem" src="{{asset "images/favicon.svg"}}" width="34" height="34" alt="" aria-hidden="true" />
+                    {{/if}}
+                    <div class="masthead-wordmark">
+                        <span class="masthead-name">{{@site.title}}</span>
+                        {{#if @custom.publication_label}}
+                        <span class="masthead-sub">{{@custom.publication_label}}</span>
+                        {{/if}}
+                    </div>
+                {{/if}}
+            </a>
+
+            <nav class="masthead-nav" aria-label="Main navigation">
+                {{navigation}}
+            </nav>
+
+            <div class="masthead-actions">
+                <button type="button" class="search-trigger" data-ghost-search aria-label="Search articles">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <span class="search-trigger-text">Search journal…</span>
+                    <kbd>⌘K</kbd>
+                </button>
+
+                <button type="button" class="appearance-btn" id="appearance-toggle" aria-label="Switch color appearance" title="Switch light or dark appearance">
+                    <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                    <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                </button>
+
+                {{#match @custom.header_cta "Portal Subscribe"}}
+                    {{#if @site.members_enabled}}
+                    <a class="subscribe-btn hide-sm" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    {{else}}
+                    <a class="subscribe-btn hide-sm" href="{{@site.url}}/rss/">RSS</a>
+                    {{/if}}
+                {{else}}
+                <a class="subscribe-btn hide-sm" href="{{@site.url}}/rss/">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>
+                    </svg>
+                    <span>RSS</span>
+                </a>
+                {{/match}}
+
+                <button type="button" class="appearance-btn mobile-toggle" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                    <svg class="icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    {{#if @custom.show_category_ribbon}}
+    {{#is "home, tag"}}
+    <div class="category-ribbon">
+        <div class="container category-ribbon-inner">
+            <a class="ribbon-link{{#is "home"}} is-active{{/is}}" href="{{@site.url}}/">All Stories</a>
+            {{#get "tags" limit="6" include="count.posts" order="count.posts desc" filter="visibility:public"}}
+                {{#foreach tags}}
+                {{#if count.posts}}
+                <a class="ribbon-link" href="{{url}}" data-tag-slug="{{slug}}">{{name}}</a>
+                {{/if}}
+                {{/foreach}}
+            {{/get}}
+        </div>
+    </div>
+    {{/is}}
+    {{/if}}
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+        <div class="container mobile-menu-inner">
+            {{navigation}}
+            <div class="mobile-menu-footer">
+                <a class="btn btn-secondary" href="{{@site.url}}/rss/">RSS Feed</a>
+                {{#if @custom.github_url}}
+                <a class="btn btn-subtle" href="{{@custom.github_url}}" target="_blank" rel="noopener">GitHub</a>
+                {{/if}}
+                {{#if @custom.linkedin_url}}
+                <a class="btn btn-subtle" href="{{@custom.linkedin_url}}" target="_blank" rel="noopener">LinkedIn</a>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</header>

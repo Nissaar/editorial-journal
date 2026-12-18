@@ -1,0 +1,193 @@
+{{!< default}}
+
+{{#post}}
+<article class="essay {{post_class}}">
+    <header class="essay-header">
+        <div class="container essay-header-inner">
+            <div class="essay-kicker-bar">
+                {{#if primary_tag}}
+                <a class="essay-category-pill" href="{{primary_tag.url}}">{{primary_tag.name}}</a>
+                {{/if}}
+                <time class="essay-date" datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMMM D, YYYY"}}</time>
+                {{#if reading_time}}
+                <span class="story-meta-sep" aria-hidden="true">·</span>
+                <span class="essay-read">{{reading_time}}</span>
+                {{/if}}
+            </div>
+
+            <h1 class="essay-title">{{title}}</h1>
+
+            {{#if custom_excerpt}}
+            <p class="essay-standfirst">{{custom_excerpt}}</p>
+            {{/if}}
+
+            <div class="essay-author-strip">
+                {{#primary_author}}
+                <a class="essay-author-chip" href="{{url}}">
+                    {{#if profile_image}}
+                    <img class="essay-author-emblem" src="{{img_url profile_image size="xs"}}" width="38" height="38" alt="{{name}}" />
+                    {{else}}
+                        {{#if @site.icon}}
+                        <img class="essay-author-emblem" src="{{img_url @site.icon size="xs"}}" width="38" height="38" alt="" />
+                        {{else}}
+                        <img class="essay-author-emblem" src="{{asset "images/favicon.svg"}}" width="38" height="38" alt="" />
+                        {{/if}}
+                    {{/if}}
+                    <div class="essay-author-meta">
+                        <strong>{{name}}</strong>
+                        {{#if @custom.author_tagline}}
+                        <span>{{@custom.author_tagline}}</span>
+                        {{else}}
+                            {{#if location}}
+                            <span>{{location}}</span>
+                            {{/if}}
+                        {{/if}}
+                    </div>
+                </a>
+                {{/primary_author}}
+
+                <div class="essay-share-pills">
+                    <button type="button" class="share-pill" data-copy-url="{{url absolute="true"}}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                        <span>Copy link</span>
+                    </button>
+                    <a class="share-pill" href="https://www.linkedin.com/sharing/share-offsite/?url={{url absolute="true"}}" target="_blank" rel="noopener">
+                        <span>Share</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        {{#if feature_image}}
+        <div class="container essay-figure-container">
+            <figure class="essay-hero-figure">
+                <div class="essay-hero-frame" data-zoomable>
+                    <img
+                        class="essay-hero-img"
+                        src="{{img_url feature_image size="xl"}}"
+                        alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+                    />
+                    <span class="figure-zoom-badge" aria-hidden="true">Click diagram to enlarge</span>
+                </div>
+                {{#if feature_image_caption}}
+                <figcaption>{{feature_image_caption}}</figcaption>
+                {{/if}}
+            </figure>
+        </div>
+        {{/if}}
+    </header>
+
+    <div class="container">
+        <div class="essay-body-layout{{#unless @custom.show_table_of_contents}} is-centered{{/unless}}">
+            <div class="essay-prose gh-content" id="essay-prose">
+                {{content}}
+            </div>
+
+            {{#if @custom.show_table_of_contents}}
+            <aside class="essay-toc-rail" id="toc-rail" aria-label="Table of contents">
+                <div class="toc-sticky" id="toc-box" hidden>
+                    <p class="toc-label">In this article</p>
+                    <nav class="toc-list" id="toc-nav" aria-label="Article sections"></nav>
+                </div>
+            </aside>
+            {{/if}}
+        </div>
+    </div>
+
+    <footer class="essay-footer">
+        <div class="container essay-footer-inner">
+            {{#if tags}}
+            <div class="essay-tags-row">
+                <span class="tags-prefix">Topics</span>
+                {{#foreach tags}}
+                <a class="topic-badge" href="{{url}}">{{name}}</a>
+                {{/foreach}}
+            </div>
+            {{/if}}
+
+            {{#primary_author}}
+            <div class="writer-card">
+                {{#if profile_image}}
+                <img class="writer-card-icon" src="{{img_url profile_image size="s"}}" width="52" height="52" alt="{{name}}" />
+                {{else}}
+                    {{#if @site.icon}}
+                    <img class="writer-card-icon" src="{{img_url @site.icon size="s"}}" width="52" height="52" alt="" />
+                    {{else}}
+                    <img class="writer-card-icon" src="{{asset "images/favicon.svg"}}" width="52" height="52" alt="" />
+                    {{/if}}
+                {{/if}}
+                <div class="writer-card-body">
+                    <div class="writer-card-top">
+                        <div>
+                            <span class="writer-overline">About the Author</span>
+                            <h3><a href="{{url}}">{{name}}</a></h3>
+                        </div>
+                        <div class="writer-socials">
+                            {{#if website}}
+                            <a class="share-pill" href="{{website}}" target="_blank" rel="noopener">Website</a>
+                            {{/if}}
+                            {{#if @custom.linkedin_url}}
+                            <a class="share-pill" href="{{@custom.linkedin_url}}" target="_blank" rel="noopener">LinkedIn</a>
+                            {{/if}}
+                            {{#if @custom.github_url}}
+                            <a class="share-pill" href="{{@custom.github_url}}" target="_blank" rel="noopener">GitHub</a>
+                            {{/if}}
+                        </div>
+                    </div>
+                    <p>
+                        {{#if bio}}{{bio}}{{else}}{{@site.description}}{{/if}}
+                    </p>
+                </div>
+            </div>
+            {{/primary_author}}
+
+            {{#if comments}}
+            <div class="essay-comments-wrap">
+                {{comments}}
+            </div>
+            {{/if}}
+
+            <nav class="story-pager" aria-label="Previous and next articles">
+                {{#prev_post}}
+                <a class="pager-card" href="{{url}}">
+                    <span class="pager-label">← Previous Story</span>
+                    <strong>{{title}}</strong>
+                </a>
+                {{else}}
+                <div></div>
+                {{/prev_post}}
+
+                {{#next_post}}
+                <a class="pager-card pager-next" href="{{url}}">
+                    <span class="pager-label">Next Story →</span>
+                    <strong>{{title}}</strong>
+                </a>
+                {{/next_post}}
+            </nav>
+        </div>
+
+        {{#if primary_tag}}
+        {{#get "posts" filter="tags:{{primary_tag.slug}}+id:-{{id}}" limit="3" include="tags"}}
+        {{#if posts}}
+        <div class="continue-reading-band">
+            <div class="container">
+                <div class="band-header">
+                    <div>
+                        <p class="section-overline">Continue Reading</p>
+                        <h2 class="section-heading">More in <em>{{../primary_tag.name}}</em></h2>
+                    </div>
+                    <a class="band-more-link" href="{{../primary_tag.url}}">View all →</a>
+                </div>
+                <div class="stories-grid">
+                    {{#foreach posts}}
+                        {{> "story-card"}}
+                    {{/foreach}}
+                </div>
+            </div>
+        </div>
+        {{/if}}
+        {{/get}}
+        {{/if}}
+    </footer>
+</article>
+{{/post}}

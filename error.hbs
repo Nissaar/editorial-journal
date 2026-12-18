@@ -1,0 +1,15 @@
+{{!< default}}
+
+<section class="error-wrap">
+    <div class="container">
+        <div class="error-box">
+            <p class="section-overline">Error {{statusCode}}</p>
+            <h1>{{message}}</h1>
+            <p class="error-copy">We couldn't find the page you were looking for. You can search the full archive or head back to the front page.</p>
+            <div class="error-btns">
+                <a class="btn btn-primary" href="{{@site.url}}/">Return to Front Page</a>
+                <button type="button" class="btn btn-secondary" data-ghost-search>Search Journal</button>
+            </div>
+        </div>
+    </div>
+</section>

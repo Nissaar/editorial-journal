@@ -1,0 +1,35 @@
+{{!< default}}
+
+{{#post}}
+<article class="essay page-essay {{post_class}}">
+    {{#match @page.show_title_and_feature_image}}
+    <header class="essay-header page-essay-header">
+        <div class="container essay-header-inner">
+            <p class="section-overline">Publication</p>
+            <h1 class="essay-title">{{title}}</h1>
+            {{#if custom_excerpt}}
+            <p class="essay-standfirst">{{custom_excerpt}}</p>
+            {{/if}}
+        </div>
+
+        {{#if feature_image}}
+        <div class="container essay-figure-container">
+            <figure class="essay-hero-figure">
+                <div class="essay-hero-frame">
+                    <img class="essay-hero-img" src="{{img_url feature_image size="xl"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" />
+                </div>
+            </figure>
+        </div>
+        {{/if}}
+    </header>
+    {{/match}}
+
+    <div class="container">
+        <div class="essay-body-layout is-centered">
+            <div class="essay-prose gh-content">
+                {{content}}
+            </div>
+        </div>
+    </div>
+</article>
+{{/post}}

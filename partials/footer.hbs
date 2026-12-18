@@ -1,0 +1,74 @@
+<footer class="journal-footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-about">
+                <a class="masthead-brand" href="{{@site.url}}">
+                    {{#if @site.icon}}
+                    <img class="masthead-emblem" src="{{img_url @site.icon size="xs"}}" width="32" height="32" alt="" aria-hidden="true" />
+                    {{else}}
+                    <img class="masthead-emblem" src="{{asset "images/favicon.svg"}}" width="32" height="32" alt="" aria-hidden="true" />
+                    {{/if}}
+                    <div class="masthead-wordmark">
+                        <span class="masthead-name">{{@site.title}}</span>
+                        {{#if @custom.publication_label}}
+                        <span class="masthead-sub">{{@custom.publication_label}}</span>
+                        {{/if}}
+                    </div>
+                </a>
+                <p class="footer-tagline">{{@site.description}}</p>
+            </div>
+
+            <div class="footer-columns">
+                <div class="footer-col">
+                    <h4>Publication</h4>
+                    {{navigation}}
+                </div>
+
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul role="list">
+                        {{#get "tags" limit="5" include="count.posts" order="count.posts desc" filter="visibility:public"}}
+                            {{#foreach tags}}
+                            {{#if count.posts}}
+                            <li><a href="{{url}}">{{name}}</a></li>
+                            {{/if}}
+                            {{/foreach}}
+                        {{/get}}
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul role="list">
+                        <li><a href="{{@site.url}}/rss/">RSS Syndication</a></li>
+                        {{#if @site.twitter}}
+                        <li><a href="{{twitter_url}}" target="_blank" rel="noopener">X / Twitter</a></li>
+                        {{/if}}
+                        {{#if @site.facebook}}
+                        <li><a href="{{facebook_url}}" target="_blank" rel="noopener">Facebook</a></li>
+                        {{/if}}
+                        {{#if @custom.linkedin_url}}
+                        <li><a href="{{@custom.linkedin_url}}" target="_blank" rel="noopener">LinkedIn</a></li>
+                        {{/if}}
+                        {{#if @custom.github_url}}
+                        <li><a href="{{@custom.github_url}}" target="_blank" rel="noopener">GitHub</a></li>
+                        {{/if}}
+                        {{#if @custom.about_website_url}}
+                        <li><a href="{{@custom.about_website_url}}" target="_blank" rel="noopener">Website</a></li>
+                        {{/if}}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copy">&copy; {{date format="YYYY"}} {{@site.title}}. Published with <a href="https://ghost.org" target="_blank" rel="noopener">Ghost</a>.</p>
+            <div class="footer-bottom-links">
+                {{#if @site.secondary_navigation}}
+                    {{navigation type="secondary"}}
+                {{/if}}
+                <a href="#main" class="top-jump">Back to top ↑</a>
+            </div>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,27 @@
+<nav class="journal-pagination" aria-label="Pagination">
+    <div class="pagination-row">
+        {{#if prev}}
+        <a class="btn btn-secondary" href="{{page_url prev}}">← Newer stories</a>
+        {{else}}
+        <span class="btn btn-secondary is-disabled" aria-disabled="true">← Newer stories</span>
+        {{/if}}
+
+        <span class="pagination-status">
+            Page <strong>{{page}}</strong> of <strong>{{pages}}</strong>
+        </span>
+
+        {{#if next}}
+        <a class="btn btn-secondary" href="{{page_url next}}">Older stories →</a>
+        {{else}}
+        <span class="btn btn-secondary is-disabled" aria-disabled="true">Older stories →</span>
+        {{/if}}
+    </div>
+
+    {{#if next}}
+    <div class="load-more-row js-only">
+        <button type="button" class="btn btn-primary-outline" id="load-more-stories" data-next-url="{{page_url next}}">
+            <span>Load more stories</span>
+        </button>
+    </div>
+    {{/if}}
+</nav>

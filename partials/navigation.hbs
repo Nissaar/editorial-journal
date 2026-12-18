@@ -1,0 +1,17 @@
+{{#if isSecondary}}
+<ul class="footer-legal-links" role="list">
+    {{#foreach navigation}}
+    <li class="nav-{{slug}}{{#if current}} is-current{{/if}}">
+        <a href="{{url absolute="true"}}">{{label}}</a>
+    </li>
+    {{/foreach}}
+</ul>
+{{else}}
+<ul class="masthead-nav-list" role="list">
+    {{#foreach navigation}}
+    <li class="nav-{{slug}}{{#if current}} is-current{{/if}}">
+        <a href="{{url absolute="true"}}">{{label}}</a>
+    </li>
+    {{/foreach}}
+</ul>
+{{/if}}

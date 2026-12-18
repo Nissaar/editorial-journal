@@ -1,0 +1,46 @@
+<article class="story-card {{post_class}}">
+    <a class="story-card-visual" href="{{url}}" tabindex="-1" aria-hidden="true">
+        {{#if feature_image}}
+        <img
+            class="story-card-image"
+            src="{{img_url feature_image size="m"}}"
+            alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+            loading="lazy"
+            decoding="async"
+        />
+        {{else}}
+        <div class="story-card-fallback">
+            <span>{{#if primary_tag}}{{primary_tag.name}}{{else}}Essay{{/if}}</span>
+        </div>
+        {{/if}}
+    </a>
+
+    <div class="story-card-content">
+        <div class="story-kicker-row">
+            {{#if primary_tag}}
+            <a class="story-kicker" href="{{primary_tag.url}}">{{primary_tag.name}}</a>
+            {{/if}}
+            {{#if reading_time}}
+            <span class="story-meta-sep" aria-hidden="true">·</span>
+            <span class="story-read-time">{{reading_time}}</span>
+            {{/if}}
+        </div>
+
+        <h3 class="story-card-headline">
+            <a href="{{url}}">{{title}}</a>
+        </h3>
+
+        {{#if custom_excerpt}}
+        <p class="story-card-deck">{{custom_excerpt}}</p>
+        {{else}}
+            {{#if excerpt}}
+            <p class="story-card-deck">{{excerpt words="26"}}</p>
+            {{/if}}
+        {{/if}}
+
+        <div class="story-card-byline">
+            <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMMM D, YYYY"}}</time>
+            <a class="story-arrow" href="{{url}}" aria-label="Read {{title}}">Read →</a>
+        </div>
+    </div>
+</article>

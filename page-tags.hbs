@@ -1,0 +1,42 @@
+{{!< default}}
+
+<section class="page-heading-band">
+    <div class="container">
+        <div class="heading-band-flex">
+            <div>
+                <p class="section-overline">Index</p>
+                <h1 class="page-heading-title">Topics &amp; Subjects</h1>
+                <p class="page-heading-desc">Explore articles across cloud architecture, Kubernetes, security engineering, and self-hosted platforms.</p>
+            </div>
+            <div class="search-box-inline js-only">
+                <input type="search" id="topic-search" class="inline-search-input" placeholder="Filter subjects…" aria-label="Filter subjects" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stories-section">
+    <div class="container">
+        {{#get "tags" limit="all" include="count.posts" order="count.posts desc" filter="visibility:public"}}
+        {{#if tags}}
+        <div class="subjects-grid" id="subjects-grid">
+            {{#foreach tags}}
+            {{#if count.posts}}
+            <a class="subject-tile" href="{{url}}" data-subject="{{slug}} {{name}} {{description}}">
+                <div class="subject-tile-top">
+                    <h3>{{name}}</h3>
+                    <span class="subject-badge">{{count.posts}}</span>
+                </div>
+                {{#if description}}
+                <p>{{description}}</p>
+                {{else}}
+                <p>View all articles in {{name}} →</p>
+                {{/if}}
+            </a>
+            {{/if}}
+            {{/foreach}}
+        </div>
+        {{/if}}
+        {{/get}}
+    </div>
+</section>

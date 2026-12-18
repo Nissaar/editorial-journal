@@ -1,0 +1,37 @@
+{{!< default}}
+
+<section class="page-heading-band">
+    <div class="container">
+        <div class="heading-band-flex">
+            <div>
+                <p class="section-overline">Complete Catalog</p>
+                <h1 class="page-heading-title">Chronological <em>Archive</em></h1>
+                <p class="page-heading-desc">Every published essay and technical deep-dive, newest first.</p>
+            </div>
+            <div class="search-box-inline js-only">
+                <input type="search" id="archive-search" class="inline-search-input" placeholder="Search titles or topics…" aria-label="Filter archive" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stories-section">
+    <div class="container">
+        {{#get "posts" limit="all" include="tags"}}
+        {{#if posts}}
+        <div class="catalog-list" id="catalog-list">
+            {{#foreach posts}}
+            <a class="catalog-item" href="{{url}}" data-catalog="{{title}} {{#foreach tags}}{{name}} {{/foreach}}">
+                <time class="catalog-date" datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMM D, YYYY"}}</time>
+                <span class="catalog-title">{{title}}</span>
+                {{#if primary_tag}}
+                <span class="catalog-tag">{{primary_tag.name}}</span>
+                {{/if}}
+                <span class="catalog-read">{{reading_time}}</span>
+            </a>
+            {{/foreach}}
+        </div>
+        {{/if}}
+        {{/get}}
+    </div>
+</section>
