@@ -17,7 +17,7 @@
 
 <section class="stories-section">
     <div class="container">
-        {{#get "tags" limit="all" include="count.posts" order="count.posts desc" filter="visibility:public"}}
+        {{#get "tags" limit="100" include="count.posts" order="count.posts desc" filter="visibility:public"}}
         {{#if tags}}
         <div class="subjects-grid" id="subjects-grid">
             {{#foreach tags}}

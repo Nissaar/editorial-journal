@@ -17,7 +17,7 @@
 
 <section class="stories-section">
     <div class="container">
-        {{#get "posts" limit="all" include="tags"}}
+        {{#get "posts" limit="100" include="tags"}}
         {{#if posts}}
         <div class="catalog-list" id="catalog-list">
             {{#foreach posts}}
